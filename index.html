@@ -416,7 +416,7 @@ section{padding:38px 0}h2{margin-bottom:20px}.split,.channels{grid-template-colu
   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
 </svg>
 </button></div></div><p><span data-en="Instagram · Coming soon">اینستاگرام · به‌زودی</span></p>
-<div class="actions"><a class="cta" download="Ravito.vcf" href="data:text/vcard;base64,QkVHSU46VkNBUkQNClZFUlNJT046My4wDQpOOlJhdml0bzs7OzsNCkZOOlJhdml0bw0KT1JHOlJhdml0bw0KVEVMO1RZUEU9Q0VMTDorOTg5MDMyMTg3OTE4DQpFTUFJTDpzdHVkaW9yYXZpdG9AZ21haWwuY29tDQpVUkw6aHR0cHM6Ly90Lm1lL1N0dWRpb19SYXZpdG8NCkVORDpWQ0FSRA0K"><svg aria-hidden="true"
+<div class="actions"><a class="cta" id="save-contact" type="text/vcard" download="Ravito.vcf" href="./Ravito.vcf"><svg aria-hidden="true"
   class="lucide lucide-contact"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -452,7 +452,7 @@ section{padding:38px 0}h2{margin-bottom:20px}.split,.channels{grid-template-colu
   <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
   <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
 </svg>
-<span data-en="Share">اشتراک‌گذاری</span></button></div></section>
+<span data-en="Share">اشتراک‌گذاری</span></button></div><p style="font-size:0.875rem"><span data-en="Open the contact card after downloading it, then choose Add to Contacts.">پس از دریافت فایل مخاطب، آن را باز کنید و گزینه افزودن به مخاطبین را انتخاب کنید.</span></p></section>
 </main><footer class="wrap"><small dir="ltr">© 2026 Ravito</small><a href="#top"><span data-en="Back to top">بازگشت به بالا</span><svg aria-hidden="true"
   class="lucide lucide-arrow-up"
   xmlns="http://www.w3.org/2000/svg"
@@ -524,6 +524,10 @@ $('#share').onclick=async()=>{
  const url=location.protocol==='file:'?'https://alisaeidirad.github.io/Ravito/':location.href.split('#')[0]
  if(navigator.share){try{await navigator.share({title:'Ravito',url});return}catch(e){if(e.name==='AbortError')return}}
  copy(url)
+}
+// Open the real vCard directly on Apple mobile devices so the system can preview or import it.
+if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+ $('#save-contact').removeAttribute('download')
 }
 addEventListener('scroll',updateQuick,{passive:true})
 addEventListener('resize',updateQuick)
